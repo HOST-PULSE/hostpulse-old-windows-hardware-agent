@@ -7,6 +7,8 @@ import (
 	"io"
 	"log"
 	"os"
+	"strings"
+	"time"
 	"path/filepath"
 	"old-windows-hardware-agent/services"
 )
