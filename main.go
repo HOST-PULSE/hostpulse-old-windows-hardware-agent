@@ -71,6 +71,7 @@ func (w *winLineFixer) Write(p []byte) (n int, err error) {
 func main() {
 	initLogger()
 
+	
 	services.SetSmartctlBinary(smartctlBytes)
 	services.SetOhmLibraryBinary(ohmLibraryBytes)
 
