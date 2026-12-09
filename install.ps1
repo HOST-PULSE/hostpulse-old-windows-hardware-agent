@@ -38,7 +38,7 @@ if (!(Test-Path $TargetDir)) {
 }
 
 # 4. Скачиваем свежий скомпилированный EXE-файл агента из релизов GitHub
-$AgentDownloadUrl = "https://github.com/HOST-PULSE/hostpulse-old-windows-hardware-agent/releases/download/v1.0.110/windows-hardware-agent.exe"
+$AgentDownloadUrl = "https://github.com/HOST-PULSE/hostpulse-old-windows-hardware-agent/releases/download/v1.0.1/windows-hardware-agent.exe"
 $AgentPath = "$TargetDir\old-windows-hardware-agent.exe"
 
 Write-Output "Downloading agent binary..."
