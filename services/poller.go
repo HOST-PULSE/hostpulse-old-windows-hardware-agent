@@ -243,7 +243,7 @@ func sendRequest(url string, jsonData []byte, workerName string, token string) {
 		return
 	}
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("X-Agent-Type", "agent_hardware_windows")
+	req.Header.Set("X-Agent-Type", "agent_hardware_old_windows")
 	req.Header.Set("X-Agent-Token", token)
 
 	// Отправляем через APIClient с автовыбором ближайшего живого Edge-узла
