@@ -64,14 +64,10 @@ if (!(Test-Path $SmartPath)) {
         $webClient = New-Object System.Net.WebClient
         $webClient.DownloadFile($SmartUrl, $SmartPath)
     } catch {
-        # Резервный метод с принудительным игнорированием кодировок
-        Invoke-WebRequest -Uri $SmartUrl -OutFile $SmartPath -UseBasicParsing -Headers @{"Accept"="application/octet-stream"} | Out-Null
+        #
     }
 
-    # Снимаем возможную блокировку Windows SmartScreen с загруженного файла
-    if (Test-Path $SmartPath) {
-        Unblock-File -Path $SmartPath -ErrorAction SilentlyContinue
-    }
+
 }
 
 $OhmLibPath = "$TargetDir\OpenHardwareMonitorLib.dll"
@@ -87,10 +83,7 @@ if (!(Test-Path $OhmLibPath)) {
         Invoke-WebRequest -Uri $OhmLibUrl -OutFile $OhmLibPath -UseBasicParsing -Headers @{"Accept"="application/octet-stream"} | Out-Null
     }
 
-    # Снимаем возможную блокировку Windows SmartScreen с загруженного файла библиотеки
-    if (Test-Path $OhmLibPath) {
-        Unblock-File -Path $OhmLibPath -ErrorAction SilentlyContinue
-    }
+
 }
 
 # Дополнительная проверка на физическое наличие файлов на диске перед установкой
@@ -110,16 +103,9 @@ Write-Output "Registering Windows Service..."
 
 # 7. Устанавливаем переменные окружения для службы
 $logsEnvValue = "true"
+
 if ($LOGS -eq "false") { $logsEnvValue = "false" }
-
-$EnvPayload = @(
-    "HOSTPULSE_HARDWARE_URL=$URL",
-    "HOSTPULSE_TOKEN=$TOKEN",
-    "HOSTPULSE_SECRET=$PASSWORD",
-    "HOSTPULSE_LOGS_ENABLE=$logsEnvValue"
-) -join "`n"
-
-& $NssmPath set $ServiceName AppEnvironmentExtra $EnvPayload | Out-Null
+& $NssmPath set $ServiceName AppEnvironmentExtra "HOSTPULSE_HARDWARE_URL=$URL" "HOSTPULSE_TOKEN=$TOKEN" "HOSTPULSE_SECRET=$PASSWORD" "HOSTPULSE_LOGS_ENABLE=$logsEnvValue" | Out-Null
 
 # 8. Запускаем службу
 Start-Service -Name $ServiceName
