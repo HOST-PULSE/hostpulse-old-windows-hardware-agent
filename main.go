@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"old-windows-hardware-agent/services"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
-	"path/filepath"
-	"old-windows-hardware-agent/services"
 )
 
 //go:embed smartctl.exe
@@ -71,7 +71,6 @@ func (w *winLineFixer) Write(p []byte) (n int, err error) {
 func main() {
 	initLogger()
 
-	
 	services.SetSmartctlBinary(smartctlBytes)
 	services.SetOhmLibraryBinary(ohmLibraryBytes)
 
@@ -95,7 +94,7 @@ func main() {
 	fmt.Printf(" [INFO] Базовый эндпоинт: %s\n", metricsURL)
 
 	// Инициализируем EdgeRouter (выбирает лучший узел из api1..api6 и мониторит каждые 30 сек)
-	edgeRouter := services.InitEdgeClient(metricsURL, 6, 30*time.Second)
+	edgeRouter := services.InitEdgeClient(metricsURL, 6, 20*time.Second)
 	defer edgeRouter.Stop()
 
 	// Разовый запуск паспорта инвентаризации
